@@ -2,38 +2,38 @@ package com.gardnercraft;
 
 import eu.pb4.polymer.core.api.other.PolymerSoundEvent;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
-import net.minecraft.block.jukebox.JukeboxSong;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.sound.SoundEvent;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.JukeboxSong;
 
 public final class ModSounds {
 
-    public static final Identifier MUSIC_DISC_GARDNERCRAFT_ID = Identifier.of(
+    public static final Identifier MUSIC_DISC_GARDNERCRAFT_ID = Identifier.fromNamespaceAndPath(
             GardnercraftMod.MOD_ID,
             "music_disc.gardnercraft"
     );
-    public static final RegistryKey<JukeboxSong> GARDNERCRAFT_JUKEBOX_SONG = RegistryKey.of(
-            RegistryKeys.JUKEBOX_SONG,
-            Identifier.of(GardnercraftMod.MOD_ID, "gardnercraft")
+    public static final ResourceKey<JukeboxSong> GARDNERCRAFT_JUKEBOX_SONG = ResourceKey.create(
+            Registries.JUKEBOX_SONG,
+            Identifier.fromNamespaceAndPath(GardnercraftMod.MOD_ID, "gardnercraft")
     );
-    public static final RegistryEntry.Reference<SoundEvent> MUSIC_DISC_GARDNERCRAFT = registerReference(
+    public static final Holder.Reference<SoundEvent> MUSIC_DISC_GARDNERCRAFT = registerReference(
             MUSIC_DISC_GARDNERCRAFT_ID
     );
 
     private ModSounds() {
     }
 
-    private static RegistryEntry.Reference<SoundEvent> registerReference(Identifier id) {
-        RegistryEntry.Reference<SoundEvent> reference = Registry.registerReference(
-                Registries.SOUND_EVENT,
+    private static Holder.Reference<SoundEvent> registerReference(Identifier id) {
+        Holder.Reference<SoundEvent> reference = Registry.registerForHolder(
+                BuiltInRegistries.SOUND_EVENT,
                 id,
-                SoundEvent.of(id)
+                SoundEvent.createVariableRangeEvent(id)
         );
         PolymerSoundEvent.registerOverlay(
                 reference.value(),

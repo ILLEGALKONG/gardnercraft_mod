@@ -1,22 +1,22 @@
 package com.gardnercraft.item;
 
 import eu.pb4.polymer.core.api.item.PolymerItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
-import xyz.nucleoid.packettweaker.PacketContext;
+import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 public class GardnercraftItem extends Item implements PolymerItem {
 
-    public GardnercraftItem(Settings settings) {
-        super(settings);
+    public GardnercraftItem(Item.Properties properties) {
+        super(properties);
     }
 
     @Override
-    public Text getName(ItemStack stack) {
-        return Text.literal("The Gardnercraft").formatted(Formatting.LIGHT_PURPLE);
+    public Component getName(ItemStack stack) {
+        return Component.literal("The Gardnercraft").withStyle(ChatFormatting.LIGHT_PURPLE);
     }
 
     @Override
