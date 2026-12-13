@@ -51,6 +51,26 @@ The built mod jar is created under:
 %LOCALAPPDATA%\GardnercraftMod\build\libs
 ```
 
+## Publishing to Modrinth
+
+Releases are published to Modrinth by `.github/workflows/publish-modrinth.yml`.
+The workflow runs when a GitHub release is published, or manually from the
+Actions tab (**Publish to Modrinth** → **Run workflow** with a release tag).
+
+It does not rebuild the mod. It downloads `gardnercraft-<version>.jar` from the
+GitHub release, reads `mod_version` and `minecraft_version` from
+`gradle.properties` at that tag, and uploads that exact jar to Modrinth.
+
+One-time setup:
+
+1. Create a Modrinth personal access token with the **Create versions** scope.
+2. Add it to the repository as an Actions secret named `MODRINTH_TOKEN`
+   (Settings → Secrets and variables → Actions → New repository secret).
+
+The Modrinth project ID is `jJXL1Bwm` (`gardnercraft-mod`). A version number can
+only exist once per Modrinth project, so delete or edit an existing version on
+Modrinth before re-publishing the same version number.
+
 ## Server Installation
 
 Place the Gardnercraft mod jar in the server `mods` folder. Players do not need the Gardnercraft mod installed on their client.
