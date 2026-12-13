@@ -12,11 +12,11 @@ Gardnercraft is a Fabric server-side mod that adds Gardnercraft-themed items and
 
 ## Requirements
 
-- Minecraft `26.4`
+- Minecraft `26.3`
 - Fabric Loader `0.20.1` or newer
 - Java `25`
-- Fabric API `0.169.3+26.4` or newer
-- Polymer bundled `0.19.0+26.4-rc-1` on the server, which provides Polymer Core and Polymer Resource Pack
+- Fabric API `0.169.0+26.3` or newer
+- Polymer bundled `0.18.8+26.3` on the server, which provides Polymer Core and Polymer Resource Pack
 
 Vanilla clients can join, but they must accept the server resource pack to see the custom textures.
 
@@ -58,7 +58,7 @@ Place the Gardnercraft mod jar in the server `mods` folder. Players do not need 
 Also place Polymer bundled in the server `mods` folder:
 
 ```text
-polymer-bundled-0.19.0+26.4-rc-1.jar
+polymer-bundled-0.18.8+26.3.jar
 ```
 
 Start the server once, then enable Polymer AutoHost in:

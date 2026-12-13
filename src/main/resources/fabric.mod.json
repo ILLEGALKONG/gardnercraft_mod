@@ -21,10 +21,10 @@
     },
     "depends": {
         "fabricloader": ">=0.20.1",
-        "minecraft": "~26.4",
+        "minecraft": "~26.3",
         "java": ">=25",
         "fabric-api": "*",
-        "polymer-core": ">=0.19.0+26.4-rc-1",
-        "polymer-resource-pack": ">=0.19.0+26.4-rc-1"
+        "polymer-core": ">=0.18.8+26.3",
+        "polymer-resource-pack": ">=0.18.8+26.3"
     }
 }
